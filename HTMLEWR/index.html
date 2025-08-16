@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плани підписки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-wrapper {
+            background-color: #e8e8e8;
+            padding: 40px;
+            border-radius: 10px;
+            border: 3px solid #ccc;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #999;
+        }
+
+        .plan-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .plan-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0 5px 0;
+        }
+
+        .plan-period {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .plan-features {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feature {
+            font-size: 12px;
+            color: #666;
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+
+        .plan-button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .enterprise .plan-button {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .enterprise .plan-button:hover {
+            background-color: #c0392b;
+        }
+
+        .professional .plan-button {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .professional .plan-button:hover {
+            background-color: #d68910;
+        }
+
+        .standard .plan-button {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .standard .plan-button:hover {
+            background-color: #2980b9;
+        }
+
+        .basic .plan-button {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .basic .plan-button:hover {
+            background-color: #229954;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .pricing-wrapper {
+                padding: 20px;
+            }
+            
+            body {
+                padding: 20px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pricing-card {
+                padding: 20px 15px;
+                min-height: 300px;
+            }
+            
+            .plan-price {
+                font-size: 30px;
+            }
+        }
+
+        .pricing-card.highlighted {
+            border-color: #3498db;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="pricing-wrapper">
+            <div class="pricing-grid">
+                <div class="pricing-card enterprise">
+                    <div class="plan-header">
+                        <div class="plan-title">Enterprise</div>
+                        <div class="plan-price">$69</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">10GB disk space</div>
+                        <div class="feature">100GB monthly bandwidth</div>
+                        <div class="feature">20 email accounts</div>
+                        <div class="feature">Unlimited subdomains</div>
+                    </div>
+                    <button class="plan-button">Buy</button>
+                </div>
+
+                <div class="pricing-card professional">
+                    <div class="plan-header">
+                        <div class="plan-title">Professional</div>
+                        <div class="plan-price">$29</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">5GB disk space</div>
+                        <div class="feature">60GB monthly bandwidth</div>
+                        <div class="feature">10 email accounts</div>
+                        <div class="feature">Unlimited subdomains</div>
+                    </div>
+                    <button class="plan-button">Buy</button>
+                </div>
+
+                <div class="pricing-card standard">
+                    <div class="plan-header">
+                        <div class="plan-title">Standard</div>
+                        <div class="plan-price">$19</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">3GB disk space</div>
+                        <div class="feature">30GB monthly bandwidth</div>
+                        <div class="feature">5 email accounts</div>
+                        <div class="feature">Unlimited subdomains</div>
+                    </div>
+                    <button class="plan-button">Buy</button>
+                </div>
+
+                <div class="pricing-card basic">
+                    <div class="plan-header">
+                        <div class="plan-title">Basic</div>
+                        <div class="plan-price">$9</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">1GB disk space</div>
+                        <div class="feature">10GB monthly bandwidth</div>
+                        <div class="feature">2 email accounts</div>
+                        <div class="feature">Unlimited subdomains</div>
+                    </div>
+                    <button class="plan-button">Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pricingCards = document.querySelectorAll('.pricing-card');
+        
+        pricingCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+                this.style.borderColor = '#999';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = 'none';
+                this.style.borderColor = '#ddd';
+            });
+            
+            card.addEventListener('click', function() {
+                pricingCards.forEach(c => c.classList.remove('highlighted'));
+                this.classList.add('highlighted');
+            });
+        });
+
+        const buttons = document.querySelectorAll('.plan-button');
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const planName = this.closest('.pricing-card').querySelector('.plan-title').textContent;
+                alert(`Ви вибрали план: ${planName}`);
+            });
+        });
+    </script>
+</body>
+</html>
